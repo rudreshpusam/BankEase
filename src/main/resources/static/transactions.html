@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaBank — Transactions &amp; Statements</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside id="sidebar" class="sidebar"></aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1>Transfers, High-Value OTP &amp; Statements</h1>
+                    <p class="muted">Deposits, withdrawals, transfers (OTP required &ge; ₹50,000), and PDF/CSV downloads</p>
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <div class="panel">
+                    <h3>Deposit</h3>
+                    <form id="deposit-form" class="form-stack">
+                        <div class="field"><label for="dep-account">Account Number</label><input id="dep-account" type="text" required placeholder="100100000001"></div>
+                        <div class="field"><label for="dep-amount">Amount (₹)</label><input id="dep-amount" type="number" step="0.01" min="0.01" required placeholder="500.00"></div>
+                        <div class="field"><label for="dep-desc">Description</label><input id="dep-desc" type="text" placeholder="Salary credit"></div>
+                        <button type="submit" class="btn btn-primary">Deposit</button>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <h3>Withdraw</h3>
+                    <form id="withdraw-form" class="form-stack">
+                        <div class="field"><label for="wd-account">Account Number</label><input id="wd-account" type="text" required placeholder="100100000001"></div>
+                        <div class="field"><label for="wd-amount">Amount (₹)</label><input id="wd-amount" type="number" step="0.01" min="0.01" required placeholder="250.00"></div>
+                        <div class="field"><label for="wd-desc">Description</label><input id="wd-desc" type="text" placeholder="ATM withdrawal"></div>
+                        <button type="submit" class="btn btn-warning">Withdraw</button>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <h3>Transfer Funds</h3>
+                    <form id="transfer-form" class="form-stack">
+                        <div class="field"><label for="tr-from">From Account</label><input id="tr-from" type="text" required placeholder="100100000001"></div>
+                        <div class="field"><label for="tr-to">To Account</label><input id="tr-to" type="text" required placeholder="100100000003"></div>
+                        <div class="field"><label for="tr-amount">Amount (₹)</label><input id="tr-amount" type="number" step="0.01" min="0.01" required placeholder="1000.00"></div>
+                        <div class="field"><label for="tr-desc">Description</label><input id="tr-desc" type="text" placeholder="Invoice payment"></div>
+                        <div class="inline-form">
+                            <div class="field"><label for="tr-otp">OTP (if &ge; ₹50,000)</label><input id="tr-otp" type="text" placeholder="6-digit OTP"></div>
+                            <button type="button" class="btn btn-ghost btn-sm" onclick="sendTransferOtp()">Send OTP</button>
+                        </div>
+                        <button type="submit" class="btn btn-success">Send Transfer</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Transaction Ledger &amp; Statement Export</h3>
+                    <div class="pager">
+                        <input id="tx-filter-account" type="text" placeholder="Account #..." class="filter-input">
+                        <button class="btn btn-ghost btn-sm" onclick="applyTxFilter()">Filter</button>
+                        <button class="btn btn-ghost btn-sm" onclick="exportStatement('pdf')">PDF</button>
+                        <button class="btn btn-ghost btn-sm" onclick="exportStatement('csv')">CSV</button>
+                        <button class="btn btn-ghost btn-sm" onclick="clearTxFilter()">Clear</button>
+                        <button class="btn btn-ghost btn-sm" onclick="changeTxPage(-1)">Prev</button>
+                        <span id="tx-page-info">Page 1</span>
+                        <button class="btn btn-ghost btn-sm" onclick="changeTxPage(1)">Next</button>
+                    </div>
+                </div>
+                <div id="transactions-table" class="table-wrap"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/transactions.js"></script>
+</body>
+</html>

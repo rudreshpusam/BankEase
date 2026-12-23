@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaBank — UPI, External Transfers, Bills &amp; Standing Instructions</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <div class="app-shell">
+        <aside id="sidebar" class="sidebar"></aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1>UPI / QR, NEFT / RTGS / IMPS / SWIFT, Bills &amp; Auto-Pay</h1>
+                    <p class="muted">Instant UPI payments, interbank rails, utility billers, and recurring standing instructions</p>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="panel">
+                    <h3>Register UPI ID (@novabank) &amp; Pay</h3>
+                    <form id="upi-register-form" class="inline-form" style="margin-bottom:1rem;">
+                        <div class="field"><label for="upi-acc">Account #</label><input id="upi-acc" type="text" required placeholder="100100000001"></div>
+                        <div class="field"><label for="upi-handle">Handle</label><input id="upi-handle" type="text" required placeholder="alice.pay"></div>
+                        <button type="submit" class="btn btn-primary btn-sm">Create VPA</button>
+                    </form>
+                    <form id="upi-pay-form" class="form-stack">
+                        <div class="grid-3">
+                            <div class="field"><label for="upip-from">From Account</label><input id="upip-from" type="text" required placeholder="100100000001"></div>
+                            <div class="field"><label for="upip-to">To VPA</label><input id="upip-to" type="text" required placeholder="bob@novabank"></div>
+                            <div class="field"><label for="upip-amt">Amount (₹)</label><input id="upip-amt" type="number" step="0.01" min="1" required placeholder="250"></div>
+                        </div>
+                        <button type="submit" class="btn btn-success">Pay via UPI</button>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <h3>External Transfer (IMPS / NEFT / RTGS / SWIFT)</h3>
+                    <form id="ext-form" class="form-stack">
+                        <div class="grid-2">
+                            <div class="field"><label for="ext-from">Source Account</label><input id="ext-from" type="text" required placeholder="100100000002"></div>
+                            <div class="field"><label for="ext-rail">Rail</label><select id="ext-rail"><option value="IMPS">IMPS (Instant, ₹5)</option><option value="NEFT">NEFT (Batch, Free)</option><option value="RTGS">RTGS (&ge;₹2L, ₹25)</option><option value="SWIFT">SWIFT Wire (₹500)</option></select></div>
+                        </div>
+                        <div class="grid-2">
+                            <div class="field"><label for="ext-ben">Beneficiary Name</label><input id="ext-ben" type="text" required placeholder="Global Corp"></div>
+                            <div class="field"><label for="ext-dest">Dest Account #</label><input id="ext-dest" type="text" required placeholder="998877665544"></div>
+                        </div>
+                        <div class="grid-3">
+                            <div class="field"><label for="ext-bank">Bank Name</label><input id="ext-bank" type="text" required placeholder="HDFC Bank"></div>
+                            <div class="field"><label for="ext-code">IFSC / SWIFT BIC</label><input id="ext-code" type="text" required placeholder="HDFC0001234"></div>
+                            <div class="field"><label for="ext-amt">Amount</label><input id="ext-amt" type="number" step="0.01" min="1" required placeholder="5000"></div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send External Transfer</button>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <h3>Pay Utility / Mobile / DTH Bill</h3>
+                    <form id="bill-form" class="form-stack">
+                        <div class="grid-2">
+                            <div class="field"><label for="bill-acc">Account #</label><input id="bill-acc" type="text" required placeholder="100100000001"></div>
+                            <div class="field"><label for="bill-cat">Category</label><select id="bill-cat"><option value="ELECTRICITY">ELECTRICITY</option><option value="MOBILE">MOBILE</option><option value="BROADBAND">BROADBAND</option><option value="DTH">DTH</option><option value="WATER">WATER</option><option value="CREDIT_CARD">CREDIT_CARD</option></select></div>
+                        </div>
+                        <div class="grid-3">
+                            <div class="field"><label for="bill-name">Biller</label><input id="bill-name" type="text" required placeholder="BESCOM"></div>
+                            <div class="field"><label for="bill-cons">Consumer #</label><input id="bill-cons" type="text" required placeholder="CON-8821"></div>
+                            <div class="field"><label for="bill-amt">Amount (₹)</label><input id="bill-amt" type="number" step="0.01" min="1" required placeholder="1250"></div>
+                        </div>
+                        <button type="submit" class="btn btn-warning">Pay Bill</button>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <h3>Create Standing Instruction (Auto-Pay)</h3>
+                    <form id="si-form" class="form-stack">
+                        <div class="grid-2">
+                            <div class="field"><label for="si-from">Source Account</label><input id="si-from" type="text" required placeholder="100100000001"></div>
+                            <div class="field"><label for="si-to">Target Account</label><input id="si-to" type="text" required placeholder="100100000003"></div>
+                        </div>
+                        <div class="grid-3">
+                            <div class="field"><label for="si-amt">Amount (₹)</label><input id="si-amt" type="number" step="0.01" min="1" required placeholder="1000"></div>
+                            <div class="field"><label for="si-freq">Frequency</label><select id="si-freq"><option value="MONTHLY">MONTHLY</option><option value="WEEKLY">WEEKLY</option><option value="DAILY">DAILY</option></select></div>
+                            <div class="field"><label for="si-desc">Note</label><input id="si-desc" type="text" placeholder="Monthly rent"></div>
+                        </div>
+                        <button type="submit" class="btn btn-success">Schedule Auto-Pay</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>My UPI IDs &amp; Scannable QR Codes</h3>
+                    <div id="upi-qr-preview" style="display:flex;align-items:center;gap:1rem;"></div>
+                </div>
+                <div id="upi-table" class="table-wrap"></div>
+            </div>
+            <div class="panel"><h3>External Transfers (NEFT / RTGS / IMPS / SWIFT)</h3><div id="ext-table" class="table-wrap"></div></div>
+            <div class="panel"><h3>Standing Instructions &amp; Recent Bills</h3><div id="si-table" class="table-wrap" style="margin-bottom:1rem;"></div><div id="bill-table" class="table-wrap"></div></div>
+        </main>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/payments.js"></script>
+</body>
+</html>

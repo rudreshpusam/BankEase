@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaBank — FD, RD, SIP &amp; SWP</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside id="sidebar" class="sidebar"></aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1>Wealth: FD, RD, SIP &amp; SWP</h1>
+                    <p class="muted">Fixed Deposits, Recurring Deposits, Systematic Investment &amp; Withdrawal Plans</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" onclick="downloadTaxCert()">Download TDS Tax Certificate PDF</button>
+            </div>
+
+            <div class="grid-2">
+                <div class="panel">
+                    <h3>Book Fixed Deposit (FD)</h3>
+                    <form id="fd-form" class="form-stack">
+                        <div class="field"><label for="fd-account">Linked Account</label><input id="fd-account" type="text" required placeholder="100100000001"></div>
+                        <div class="grid-2">
+                            <div class="field"><label for="fd-amount">Principal (₹)</label><input id="fd-amount" type="number" step="0.01" min="1000" required placeholder="10000"></div>
+                            <div class="field"><label for="fd-tenure">Tenure (Months)</label><input id="fd-tenure" type="number" min="3" max="120" required value="12"></div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Book FD</button>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <h3>Open Recurring Deposit (RD)</h3>
+                    <form id="rd-form" class="form-stack">
+                        <div class="field"><label for="rd-account">Linked Account</label><input id="rd-account" type="text" required placeholder="100100000001"></div>
+                        <div class="grid-2">
+                            <div class="field"><label for="rd-amount">Monthly Deposit (₹)</label><input id="rd-amount" type="number" step="0.01" min="500" required placeholder="2000"></div>
+                            <div class="field"><label for="rd-tenure">Tenure (Months)</label><input id="rd-tenure" type="number" min="6" max="120" required value="12"></div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Open RD</button>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <h3>Start SIP Plan</h3>
+                    <form id="sip-form" class="form-stack">
+                        <div class="field"><label for="sip-account">Linked Account</label><input id="sip-account" type="text" required placeholder="100100000001"></div>
+                        <div class="field"><label for="sip-fund">Mutual Fund Name</label><input id="sip-fund" type="text" required placeholder="Nifty 50 Index Fund"></div>
+                        <div class="grid-2">
+                            <div class="field"><label for="sip-amount">Monthly Amount (₹)</label><input id="sip-amount" type="number" step="0.01" min="100" required placeholder="2000"></div>
+                            <div class="field"><label for="sip-installments">Installments</label><input id="sip-installments" type="number" min="3" max="360" required value="24"></div>
+                        </div>
+                        <button type="submit" class="btn btn-success">Start SIP</button>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <h3>Start SWP Plan</h3>
+                    <form id="swp-form" class="form-stack">
+                        <div class="field"><label for="swp-account">Linked Account</label><input id="swp-account" type="text" required placeholder="100100000002"></div>
+                        <div class="field"><label for="swp-fund">Fund Name</label><input id="swp-fund" type="text" required placeholder="Balanced Advantage Fund"></div>
+                        <div class="grid-3">
+                            <div class="field"><label for="swp-corpus">Corpus (₹)</label><input id="swp-corpus" type="number" step="0.01" min="5000" required placeholder="25000"></div>
+                            <div class="field"><label for="swp-withdraw">Payout (₹)</label><input id="swp-withdraw" type="number" step="0.01" min="100" required placeholder="2500"></div>
+                            <div class="field"><label for="swp-freq">Freq</label><select id="swp-freq"><option value="MONTHLY">MONTHLY</option><option value="QUARTERLY">QUARTERLY</option></select></div>
+                        </div>
+                        <button type="submit" class="btn btn-warning">Start SWP</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header"><h3>Fixed Deposits</h3><div class="pager"><button class="btn btn-ghost btn-sm" onclick="changeFdPage(-1)">Prev</button><span id="fd-page-info">Page 1</span><button class="btn btn-ghost btn-sm" onclick="changeFdPage(1)">Next</button></div></div>
+                <div id="fd-table" class="table-wrap"></div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header"><h3>Recurring Deposits (RD)</h3><div class="pager"><button class="btn btn-ghost btn-sm" onclick="changeRdPage(-1)">Prev</button><span id="rd-page-info">Page 1</span><button class="btn btn-ghost btn-sm" onclick="changeRdPage(1)">Next</button></div></div>
+                <div id="rd-table" class="table-wrap"></div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header"><h3>SIP Plans</h3><div class="pager"><button class="btn btn-ghost btn-sm" onclick="changeSipPage(-1)">Prev</button><span id="sip-page-info">Page 1</span><button class="btn btn-ghost btn-sm" onclick="changeSipPage(1)">Next</button></div></div>
+                <div id="sip-table" class="table-wrap"></div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header"><h3>SWP Plans</h3><div class="pager"><button class="btn btn-ghost btn-sm" onclick="changeSwpPage(-1)">Prev</button><span id="swp-page-info">Page 1</span><button class="btn btn-ghost btn-sm" onclick="changeSwpPage(1)">Next</button></div></div>
+                <div id="swp-table" class="table-wrap"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/investments.js"></script>
+</body>
+</html>

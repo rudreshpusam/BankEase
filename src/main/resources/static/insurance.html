@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaBank — Insurance &amp; Claims</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside id="sidebar" class="sidebar"></aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1>Insurance Policies &amp; Claims</h1>
+                    <p class="muted">Purchase coverage, pay premiums, file claims, and review claim payouts</p>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="panel">
+                    <h3>Purchase Insurance Policy</h3>
+                    <form id="policy-form" class="form-stack">
+                        <div class="field">
+                            <label for="pol-account">Linked Account</label>
+                            <input id="pol-account" type="text" required placeholder="100100000001">
+                        </div>
+                        <div class="grid-2">
+                            <div class="field">
+                                <label for="pol-type">Insurance Type</label>
+                                <select id="pol-type">
+                                    <option value="HEALTH">HEALTH (2.0% / yr)</option>
+                                    <option value="LIFE">LIFE (1.5% / yr)</option>
+                                    <option value="TERM">TERM (0.8% / yr)</option>
+                                    <option value="VEHICLE">VEHICLE (2.5% / yr)</option>
+                                    <option value="HOME">HOME (1.0% / yr)</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="pol-tenure">Tenure (Years)</label>
+                                <input id="pol-tenure" type="number" min="1" max="40" required value="5">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="pol-coverage">Coverage Amount (₹)</label>
+                            <input id="pol-coverage" type="number" step="0.01" min="10000" required placeholder="500000">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Buy Policy</button>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <h3>File Insurance Claim</h3>
+                    <form id="claim-form" class="form-stack">
+                        <div class="field">
+                            <label for="clm-policy">Policy Number</label>
+                            <input id="clm-policy" type="text" required placeholder="POL-SEED-0001">
+                        </div>
+                        <div class="field">
+                            <label for="clm-amount">Claim Amount (₹)</label>
+                            <input id="clm-amount" type="number" step="0.01" min="100" required placeholder="15000">
+                        </div>
+                        <div class="field">
+                            <label for="clm-reason">Reason</label>
+                            <input id="clm-reason" type="text" required placeholder="Medical bill reimbursement">
+                        </div>
+                        <button type="submit" class="btn btn-warning">Submit Claim</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Insurance Policies</h3>
+                    <div class="pager">
+                        <button class="btn btn-ghost btn-sm" onclick="changePolicyPage(-1)">Prev</button>
+                        <span id="pol-page-info">Page 1</span>
+                        <button class="btn btn-ghost btn-sm" onclick="changePolicyPage(1)">Next</button>
+                    </div>
+                </div>
+                <div id="policies-table" class="table-wrap"></div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Insurance Claims</h3>
+                    <div class="pager">
+                        <button class="btn btn-ghost btn-sm" onclick="changeClaimPage(-1)">Prev</button>
+                        <span id="clm-page-info">Page 1</span>
+                        <button class="btn btn-ghost btn-sm" onclick="changeClaimPage(1)">Next</button>
+                    </div>
+                </div>
+                <div id="claims-table" class="table-wrap"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/insurance.js"></script>
+</body>
+</html>

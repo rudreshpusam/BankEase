@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaBank — Dashboard</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="app-shell">
+        <aside id="sidebar" class="sidebar"></aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1>Dashboard Overview</h1>
+                    <p class="muted" id="dashboard-subtitle">Real-time summary &amp; analytics of your banking workspace</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" onclick="loadDashboard()">Refresh</button>
+            </div>
+
+            <div id="stats-grid" class="stats-grid"></div>
+
+            <div id="charts-row" class="grid-2 hidden">
+                <div class="panel">
+                    <h3>Portfolio &amp; Balances Breakdown</h3>
+                    <div style="height:260px;position:relative;">
+                        <canvas id="portfolio-chart"></canvas>
+                    </div>
+                </div>
+                <div class="panel">
+                    <h3>Transaction Volume by Type</h3>
+                    <div style="height:260px;position:relative;">
+                        <canvas id="tx-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div id="permissions-panel" class="panel hidden">
+                <h3>Your Assigned Employee Task Permissions</h3>
+                <div id="permissions-badges" class="demo-actions"></div>
+            </div>
+
+            <div id="recent-tx-panel" class="panel hidden">
+                <div class="panel-header">
+                    <h3>Recent Transactions</h3>
+                    <a href="/transactions.html" class="link">View Full Ledger →</a>
+                </div>
+                <div id="dashboard-tx-table" class="table-wrap"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

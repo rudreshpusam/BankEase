@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaBank — Bank Employees &amp; Permissions</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside id="sidebar" class="sidebar"></aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1>Bank Employees &amp; Task Permissions</h1>
+                    <p class="muted">Create staff accounts and grant fine-grained per-task permissions (Admin)</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Create Bank Employee</h3>
+                <form id="create-employee-form" class="form-stack">
+                    <div class="grid-2">
+                        <div class="field">
+                            <label for="emp-name">Full Name</label>
+                            <input id="emp-name" type="text" required placeholder="Vikram Joshi">
+                        </div>
+                        <div class="field">
+                            <label for="emp-email">Email</label>
+                            <input id="emp-email" type="email" required placeholder="vikram@bank.com">
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="field">
+                            <label for="emp-password">Password (min 6)</label>
+                            <input id="emp-password" type="password" required minlength="6" placeholder="Emp@123">
+                        </div>
+                        <div class="field">
+                            <label for="emp-dept">Department</label>
+                            <input id="emp-dept" type="text" required placeholder="Credit & Loans">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="muted">Assign Task Permissions</label>
+                        <div id="emp-perm-checkboxes" class="perm-grid"></div>
+                    </div>
+                    <div>
+                        <button type="submit" class="btn btn-primary">Create Employee</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Employees Directory</h3>
+                    <div class="pager">
+                        <button class="btn btn-ghost btn-sm" onclick="changeEmpPage(-1)">Prev</button>
+                        <span id="emp-page-info">Page 1</span>
+                        <button class="btn btn-ghost btn-sm" onclick="changeEmpPage(1)">Next</button>
+                    </div>
+                </div>
+                <div id="employees-table" class="table-wrap"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/employees.js"></script>
+</body>
+</html>

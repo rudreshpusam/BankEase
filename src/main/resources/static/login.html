@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaBank — Sign In</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <main class="auth-shell">
+        <div class="auth-card">
+            <div style="margin-bottom: 0.9rem; display: flex; justify-content: space-between; align-items: center;">
+                <a href="/index.html" class="link">← Back to NovaBank Home</a>
+                <a href="/index.html#contact" class="link">Contact Support</a>
+            </div>
+            <div class="brand-header">
+                <div class="brand-logo">NB</div>
+                <div>
+                    <h1>NovaBank Portal</h1>
+                    <p class="muted">Enterprise Core Banking, Wealth, Loans &amp; Payments</p>
+                </div>
+            </div>
+
+            <div class="auth-tabs">
+                <a class="tab-btn active" href="/login.html">Sign In</a>
+                <a class="tab-btn" href="/register.html">Register Customer</a>
+            </div>
+
+            <form id="login-form" class="form-stack">
+                <div class="field">
+                    <label for="login-email">Email</label>
+                    <input id="login-email" type="email" required placeholder="alice@bank.com">
+                </div>
+                <div class="field">
+                    <label for="login-password">Password</label>
+                    <input id="login-password" type="password" required placeholder="••••••••">
+                </div>
+                <div class="inline-form">
+                    <div class="field">
+                        <label for="login-otp">2FA OTP (only if 2FA enabled)</label>
+                        <input id="login-otp" type="text" placeholder="6-digit OTP">
+                    </div>
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="sendLoginOtp()">Send Login OTP</button>
+                </div>
+                <button type="submit" class="btn btn-primary">Sign In</button>
+
+                <div class="demo-box">
+                    <p class="demo-title">Quick Demo Login (Seeded by DataLoader):</p>
+                    <div class="demo-actions">
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="fillDemo('admin@bank.com', 'Admin@123')">Admin</button>
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="fillDemo('teller@bank.com', 'Emp@123')">Teller (Emp)</button>
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="fillDemo('loan.officer@bank.com', 'Emp@123')">Loan Officer (Emp)</button>
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="fillDemo('wealth.officer@bank.com', 'Emp@123')">Wealth Officer (Emp)</button>
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="fillDemo('alice@bank.com', 'Customer@123')">Alice (Customer)</button>
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="fillDemo('bob@bank.com', 'Customer@123')">Bob (Customer)</button>
+                    </div>
+                </div>
+            </form>
+
+            <div style="margin-top: 1rem;">
+                <button type="button" class="btn btn-ghost btn-sm" style="width:100%;" onclick="toggleResetPanel()">Forgot Password? Reset via OTP</button>
+                <form id="reset-form" class="form-stack hidden" style="margin-top: 0.9rem;">
+                    <div class="field">
+                        <label for="reset-email">Email</label>
+                        <input id="reset-email" type="email" required placeholder="alice@bank.com">
+                    </div>
+                    <div class="inline-form">
+                        <div class="field">
+                            <label for="reset-otp">OTP Code</label>
+                            <input id="reset-otp" type="text" required placeholder="6-digit OTP">
+                        </div>
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="sendResetOtp()">Send Reset OTP</button>
+                    </div>
+                    <div class="field">
+                        <label for="reset-password">New Password (min 6)</label>
+                        <input id="reset-password" type="password" required minlength="6">
+                    </div>
+                    <button type="submit" class="btn btn-warning">Reset Password</button>
+                </form>
+            </div>
+
+            <div class="auth-footer">
+                <a href="/swagger-ui.html" target="_blank" class="link">Open Swagger / OpenAPI Docs ↗</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/auth.js"></script>
+</body>
+</html>

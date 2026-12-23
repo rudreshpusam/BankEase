@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaBank — Register Customer</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <main class="auth-shell">
+        <div class="auth-card">
+            <div style="margin-bottom: 0.9rem; display: flex; justify-content: space-between; align-items: center;">
+                <a href="/index.html" class="link">← Back to NovaBank Home</a>
+                <a href="/index.html#contact" class="link">Contact Support</a>
+            </div>
+            <div class="brand-header">
+                <div class="brand-logo">NB</div>
+                <div>
+                    <h1>NovaBank Portal</h1>
+                    <p class="muted">Create Your Customer Banking Profile</p>
+                </div>
+            </div>
+
+            <div class="auth-tabs">
+                <a class="tab-btn" href="/login.html">Sign In</a>
+                <a class="tab-btn active" href="/register.html">Register Customer</a>
+            </div>
+
+            <form id="register-form" class="form-stack">
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="reg-name">Full Name</label>
+                        <input id="reg-name" type="text" required placeholder="Rohan Patel">
+                    </div>
+                    <div class="field">
+                        <label for="reg-email">Email</label>
+                        <input id="reg-email" type="email" required placeholder="rohan@example.com">
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="reg-password">Password (min 6)</label>
+                        <input id="reg-password" type="password" required minlength="6" placeholder="••••••••">
+                    </div>
+                    <div class="field">
+                        <label for="reg-phone">Phone (10 digits)</label>
+                        <input id="reg-phone" type="text" required pattern="[0-9]{10}" placeholder="9876501234">
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="reg-pan">PAN Number</label>
+                        <input id="reg-pan" type="text" required placeholder="ABCDE1234Z">
+                    </div>
+                    <div class="field">
+                        <label for="reg-dob">Date of Birth</label>
+                        <input id="reg-dob" type="date">
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="reg-address">Address</label>
+                    <input id="reg-address" type="text" required placeholder="12 Residency Road, Pune">
+                </div>
+                <div class="field">
+                    <label for="reg-branch">Home Branch</label>
+                    <select id="reg-branch" required><option value="">Choose a branch…</option></select>
+                </div>
+                <button type="submit" class="btn btn-primary">Create Account &amp; Sign In</button>
+            </form>
+
+            <div class="auth-footer">
+                <a href="/swagger-ui.html" target="_blank" class="link">Open Swagger / OpenAPI Docs ↗</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/auth.js"></script>
+</body>
+</html>

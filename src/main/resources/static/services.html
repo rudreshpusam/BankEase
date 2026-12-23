@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaBank — Cheques, Lockers, Forex, Nominees &amp; Support</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside id="sidebar" class="sidebar"></aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1>Cheques, Lockers, Multi-Currency Forex, Nominees &amp; Support</h1>
+                    <p class="muted">Complete retail banking services and dispute resolution</p>
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <div class="panel">
+                    <h3>Cheque Book &amp; Clearing</h3>
+                    <form id="cheque-book-form" class="inline-form" style="margin-bottom:0.8rem;">
+                        <div class="field"><label for="chq-acc">Account #</label><input id="chq-acc" type="text" required placeholder="100100000001"></div>
+                        <div class="field"><label for="chq-leaves">Leaves</label><input id="chq-leaves" type="number" min="5" max="50" value="10"></div>
+                        <button type="submit" class="btn btn-primary btn-sm">Issue Book</button>
+                    </form>
+                    <form id="cheque-clear-form" class="form-stack">
+                        <div class="grid-3">
+                            <div class="field"><label for="chqc-num">Cheque #</label><input id="chqc-num" type="text" required></div>
+                            <div class="field"><label for="chqc-payee">Payee</label><input id="chqc-payee" type="text" required></div>
+                            <div class="field"><label for="chqc-amt">Amount</label><input id="chqc-amt" type="number" step="0.01" min="1" required></div>
+                        </div>
+                        <button type="submit" class="btn btn-warning btn-sm">Clear Cheque</button>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <h3>Safe Deposit Locker</h3>
+                    <form id="locker-form" class="form-stack">
+                        <div class="field"><label for="lkr-acc">Linked Account</label><input id="lkr-acc" type="text" required placeholder="100100000002"></div>
+                        <div class="field"><label for="lkr-size">Locker Size</label><select id="lkr-size"><option value="SMALL">SMALL (₹1,500/yr)</option><option value="MEDIUM">MEDIUM (₹3,000/yr)</option><option value="LARGE">LARGE (₹5,000/yr)</option></select></div>
+                        <button type="submit" class="btn btn-primary">Allocate Locker</button>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <h3>Multi-Currency / Forex</h3>
+                    <p id="fx-rates-line" class="muted" style="font-size:0.78rem;margin-bottom:0.6rem;">Loading rates...</p>
+                    <form id="fx-form" class="form-stack">
+                        <div class="field"><label for="fx-acc">INR Account</label><input id="fx-acc" type="text" required placeholder="100100000002"></div>
+                        <div class="grid-2">
+                            <div class="field"><label for="fx-curr">Currency</label><select id="fx-curr"><option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="AED">AED</option><option value="SGD">SGD</option><option value="JPY">JPY</option></select></div>
+                            <div class="field"><label for="fx-amt">Amount</label><input id="fx-amt" type="number" step="0.01" min="1" required placeholder="5000"></div>
+                        </div>
+                        <div class="demo-actions">
+                            <button type="button" class="btn btn-success btn-sm" onclick="fxAction('buy')">Buy FX (INR → FX)</button>
+                            <button type="button" class="btn btn-warning btn-sm" onclick="fxAction('sell')">Sell FX (FX → INR)</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="panel">
+                    <h3>Register Nominee</h3>
+                    <form id="nominee-form" class="form-stack">
+                        <div class="grid-2">
+                            <div class="field"><label for="nom-type">Asset Type</label><select id="nom-type"><option value="ACCOUNT">ACCOUNT</option><option value="FIXED_DEPOSIT">FIXED_DEPOSIT</option><option value="INSURANCE">INSURANCE</option></select></div>
+                            <div class="field"><label for="nom-ref">Asset Reference #</label><input id="nom-ref" type="text" required placeholder="100100000001"></div>
+                        </div>
+                        <div class="grid-3">
+                            <div class="field"><label for="nom-name">Nominee Name</label><input id="nom-name" type="text" required></div>
+                            <div class="field"><label for="nom-rel">Relationship</label><input id="nom-rel" type="text" required placeholder="Spouse"></div>
+                            <div class="field"><label for="nom-share">Share %</label><input id="nom-share" type="number" min="1" max="100" value="100"></div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save Nominee</button>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <h3>Raise Support / Dispute Ticket</h3>
+                    <form id="ticket-form" class="form-stack">
+                        <div class="grid-2">
+                            <div class="field"><label for="tkt-cat">Category</label><select id="tkt-cat"><option value="FAILED_TRANSACTION">FAILED_TRANSACTION</option><option value="CHARGEBACK">CHARGEBACK</option><option value="FRAUD_REPORT">FRAUD_REPORT</option><option value="CARD_DISPUTE">CARD_DISPUTE</option><option value="GENERAL">GENERAL</option></select></div>
+                            <div class="field"><label for="tkt-ref">Ref # (optional)</label><input id="tkt-ref" type="text" placeholder="TXN-..."></div>
+                        </div>
+                        <div class="grid-2">
+                            <div class="field"><label for="tkt-subj">Subject</label><input id="tkt-subj" type="text" required></div>
+                            <div class="field"><label for="tkt-amt">Disputed Amount (₹)</label><input id="tkt-amt" type="number" step="0.01"></div>
+                        </div>
+                        <div class="field"><label for="tkt-desc">Description</label><input id="tkt-desc" type="text" required></div>
+                        <button type="submit" class="btn btn-warning">Submit Ticket</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="panel"><h3>Cheque Books &amp; Leaves</h3><div id="cheques-table" class="table-wrap"></div><div id="cheque-leaves-box" class="table-wrap" style="margin-top:0.8rem;"></div></div>
+            <div class="panel"><h3>Lockers &amp; Forex Wallets</h3><div id="lockers-table" class="table-wrap" style="margin-bottom:1rem;"></div><div id="forex-table" class="table-wrap"></div></div>
+            <div class="panel"><h3>Nominees &amp; Support Disputes</h3><div id="nominees-table" class="table-wrap" style="margin-bottom:1rem;"></div><div id="tickets-table" class="table-wrap"></div></div>
+        </main>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/services.js"></script>
+</body>
+</html>

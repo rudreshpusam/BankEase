@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaBank — Notifications &amp; 2FA Security</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside id="sidebar" class="sidebar"></aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1>Alerts, Notifications &amp; 2FA Settings</h1>
+                    <p class="muted">Real-time Email/SMS/In-App alerts and Two-Factor OTP login controls</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" onclick="markAllRead()">Mark All Read</button>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Two-Factor Authentication (2FA OTP on Login)</h3>
+                        <p class="muted" id="twofa-status-text">Checking status...</p>
+                    </div>
+                    <div class="demo-actions">
+                        <button class="btn btn-success btn-sm" onclick="set2FA(true)">Enable 2FA</button>
+                        <button class="btn btn-warning btn-sm" onclick="set2FA(false)">Disable 2FA</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Notifications Inbox</h3>
+                    <div class="pager">
+                        <button class="btn btn-ghost btn-sm" onclick="changeNotifPage(-1)">Prev</button>
+                        <span id="notif-page-info">Page 1</span>
+                        <button class="btn btn-ghost btn-sm" onclick="changeNotifPage(1)">Next</button>
+                    </div>
+                </div>
+                <div id="notifications-table" class="table-wrap"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/notifications.js"></script>
+</body>
+</html>

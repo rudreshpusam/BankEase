@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaBank — Maker-Checker &amp; Batch Jobs</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside id="sidebar" class="sidebar"></aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1>Maker-Checker (Dual Control) &amp; Scheduled Batch Jobs</h1>
+                    <p class="muted">Initiate requests as Maker and review as a different Checker; run daily batch &amp; monthly interest jobs</p>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="panel">
+                    <h3>Maker: Submit High-Value Transfer for Dual Approval</h3>
+                    <form id="maker-transfer-form" class="form-stack">
+                        <div class="grid-2">
+                            <div class="field"><label for="mk-from">From Account</label><input id="mk-from" type="text" required placeholder="100100000002"></div>
+                            <div class="field"><label for="mk-to">To Account</label><input id="mk-to" type="text" required placeholder="100100000003"></div>
+                        </div>
+                        <div class="grid-2">
+                            <div class="field"><label for="mk-amt">Amount (₹)</label><input id="mk-amt" type="number" step="0.01" min="1" required placeholder="100000"></div>
+                            <div class="field"><label for="mk-desc">Summary</label><input id="mk-desc" type="text" placeholder="Corporate settlement"></div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Submit to Checker Queue</button>
+                    </form>
+                </div>
+
+                <div class="panel" id="scheduler-panel">
+                    <h3>Admin: Scheduled Batch Jobs (@Scheduled)</h3>
+                    <p class="muted" style="margin-bottom:1rem;">Automatically runs daily at 01:00 and monthly at 02:00. Trigger manually below for instant demo:</p>
+                    <div class="demo-actions">
+                        <button type="button" class="btn btn-warning" onclick="runBatch('run-daily')">Run Daily Batch Now</button>
+                        <button type="button" class="btn btn-success" onclick="runBatch('run-monthly-interest')">Credit Monthly Savings Interest</button>
+                    </div>
+                    <pre id="batch-result" class="muted" style="margin-top:0.8rem;font-size:0.82rem;"></pre>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Approval Queue</h3>
+                    <div class="pager">
+                        <button class="btn btn-ghost btn-sm" onclick="changeAprPage(-1)">Prev</button>
+                        <span id="apr-page-info">Page 1</span>
+                        <button class="btn btn-ghost btn-sm" onclick="changeAprPage(1)">Next</button>
+                    </div>
+                </div>
+                <div id="approvals-table" class="table-wrap"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/approvals.js"></script>
+</body>
+</html>

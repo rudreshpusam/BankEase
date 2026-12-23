@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaBank — Customers Directory</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside id="sidebar" class="sidebar"></aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1>Customer Directory</h1>
+                    <p class="muted">Create, browse, and manage bank customers (Admin)</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Add Customer</h3>
+                <form id="create-customer-form" class="grid-3">
+                    <div class="field">
+                        <label for="cust-name">Full Name</label>
+                        <input id="cust-name" type="text" required>
+                    </div>
+                    <div class="field">
+                        <label for="cust-email">Email</label>
+                        <input id="cust-email" type="email" required>
+                    </div>
+                    <div class="field">
+                        <label for="cust-phone">Phone (10 digits)</label>
+                        <input id="cust-phone" type="text" required pattern="[0-9]{10}">
+                    </div>
+                    <div class="field">
+                        <label for="cust-pan">PAN Number</label>
+                        <input id="cust-pan" type="text" required>
+                    </div>
+                    <div class="field">
+                        <label for="cust-dob">Date of Birth</label>
+                        <input id="cust-dob" type="date">
+                    </div>
+                    <div class="field">
+                        <label for="cust-address">Address</label>
+                        <input id="cust-address" type="text" required>
+                    </div>
+                    <div style="grid-column: 1 / -1;">
+                        <button type="submit" class="btn btn-primary">Add Customer</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Customers List</h3>
+                    <div class="pager">
+                        <button class="btn btn-ghost btn-sm" onclick="changeCustomersPage(-1)">Prev</button>
+                        <span id="customers-page-info">Page 1</span>
+                        <button class="btn btn-ghost btn-sm" onclick="changeCustomersPage(1)">Next</button>
+                    </div>
+                </div>
+                <div id="customers-table" class="table-wrap"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/customers.js"></script>
+</body>
+</html>

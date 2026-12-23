@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaBank — Debit/Credit Cards &amp; Beneficiaries</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside id="sidebar" class="sidebar"></aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1>Debit Cards, Credit Cards &amp; Beneficiaries</h1>
+                    <p class="muted">Manage debit cards, credit cards (billing statements &amp; rewards), and transfer payees</p>
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <div class="panel">
+                    <h3>Issue Debit Card</h3>
+                    <form id="card-form" class="form-stack">
+                        <div class="field"><label for="card-account">Linked Account</label><input id="card-account" type="text" required placeholder="100100000001"></div>
+                        <div class="field"><label for="card-limit">Daily Limit (₹)</label><input id="card-limit" type="number" step="0.01" min="1000" required value="50000"></div>
+                        <button type="submit" class="btn btn-primary">Issue Debit Card</button>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <h3>Issue Credit Card</h3>
+                    <form id="credit-card-form" class="form-stack">
+                        <div class="field"><label for="cc-account">Linked Account</label><input id="cc-account" type="text" required placeholder="100100000001"></div>
+                        <div class="field"><label for="cc-limit">Credit Limit (₹)</label><input id="cc-limit" type="number" step="0.01" min="10000" required value="100000"></div>
+                        <button type="submit" class="btn btn-warning">Issue Credit Card</button>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <h3>Add Transfer Beneficiary</h3>
+                    <form id="beneficiary-form" class="form-stack">
+                        <div class="field hidden" id="ben-cust-wrap"><label for="ben-cust-id">Customer ID (Staff)</label><input id="ben-cust-id" type="number" min="1"></div>
+                        <div class="grid-2">
+                            <div class="field"><label for="ben-name">Payee Name</label><input id="ben-name" type="text" required placeholder="Bob Verma"></div>
+                            <div class="field"><label for="ben-nick">Nickname</label><input id="ben-nick" type="text" placeholder="Bob"></div>
+                        </div>
+                        <div class="grid-2">
+                            <div class="field"><label for="ben-account">Account #</label><input id="ben-account" type="text" required placeholder="100100000003"></div>
+                            <div class="field"><label for="ben-ifsc">IFSC</label><input id="ben-ifsc" type="text" required value="NOVA0001001"></div>
+                        </div>
+                        <div class="field"><label for="ben-bank">Bank Name</label><input id="ben-bank" type="text" required value="NovaBank"></div>
+                        <button type="submit" class="btn btn-success">Save Beneficiary</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header"><h3>Debit Cards</h3><div class="pager"><button class="btn btn-ghost btn-sm" onclick="changeCardPage(-1)">Prev</button><span id="card-page-info">Page 1</span><button class="btn btn-ghost btn-sm" onclick="changeCardPage(1)">Next</button></div></div>
+                <div id="cards-table" class="table-wrap"></div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header"><h3>Credit Cards &amp; Statements</h3><div class="pager"><button class="btn btn-ghost btn-sm" onclick="changeCcPage(-1)">Prev</button><span id="cc-page-info">Page 1</span><button class="btn btn-ghost btn-sm" onclick="changeCcPage(1)">Next</button></div></div>
+                <div id="credit-cards-table" class="table-wrap"></div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header"><h3>Saved Beneficiaries</h3><div class="pager"><button class="btn btn-ghost btn-sm" onclick="changeBenPage(-1)">Prev</button><span id="ben-page-info">Page 1</span><button class="btn btn-ghost btn-sm" onclick="changeBenPage(1)">Next</button></div></div>
+                <div id="beneficiaries-table" class="table-wrap"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/cards-beneficiaries.js"></script>
+</body>
+</html>
